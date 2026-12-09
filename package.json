@@ -1,0 +1,60 @@
+{
+  "name": "topaima",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/check-brand.mjs && next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:brand": "node scripts/check-brand.mjs",
+    "check": "pnpm check:brand && pnpm lint && pnpm typecheck && pnpm format:check && pnpm test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --experimental-vm-modules --no-warnings=ExperimentalWarning node_modules/jest/bin/jest.js",
+    "test:watch": "node --experimental-vm-modules --no-warnings=ExperimentalWarning node_modules/jest/bin/jest.js --watch",
+    "test:coverage": "node --experimental-vm-modules --no-warnings=ExperimentalWarning node_modules/jest/bin/jest.js --coverage",
+    "db:migrate": "node --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-migrate.mts"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "lenis": "^1.3.30",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
+    "next": "16.5.1",
+    "pg": "^8.23.1",
+    "postprocessing": "^6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "resend": "^6.42.0",
+    "server-only": "^0.0.1",
+    "simple-icons": "^16.40.0",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.2",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "16.5.1",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "4.3.5",
+    "ts-node": "^10.9.2",
+    "typescript": "~6.0.3"
+  },
+  "packageManager": "pnpm@12.28.0",
+  "engines": {
+    "node": ">=20.9"
+  }
+}

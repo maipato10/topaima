@@ -1,0 +1,294 @@
+@import "tailwindcss";
+@import "../styles/brand-tokens.css";
+
+/* ==========================================================================
+   Tailwind theme: maps Tailwind utilities onto the TOPAIMA brand tokens.
+   The default Tailwind colour palette is deliberately removed
+   (`--color-*: initial`) so utilities like `bg-zinc-800` or `text-red-500`
+   simply do not exist. Only the brand tokens below are available.
+   ========================================================================== */
+@theme inline {
+  --color-*: initial;
+
+  /* Core brand */
+  --color-brand-black: var(--brand-black);
+  --color-brand-white: var(--brand-white);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-charcoal: var(--brand-charcoal);
+
+  /* Surfaces */
+  --color-bg: var(--background-primary);
+  --color-bg-secondary: var(--background-secondary);
+  --color-bg-elevated: var(--background-elevated);
+  --color-card: var(--background-card);
+  --color-card-hover: var(--background-card-hover);
+
+  /* Text */
+  --color-fg: var(--text-primary);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-muted: var(--text-muted);
+  --color-fg-accent: var(--text-accent);
+  --color-fg-highlight: var(--text-highlight);
+
+  /* Borders */
+  --color-line: var(--border-primary);
+  --color-line-subtle: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-line-accent: var(--border-accent);
+
+  /* Interaction & feedback */
+  --color-focus: var(--focus-ring);
+  --color-success: var(--semantic-success);
+  --color-warning: var(--semantic-warning);
+  --color-error: var(--semantic-error);
+  --color-info: var(--semantic-info);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Motion */
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-float-delayed: float 9s ease-in-out -4.5s infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-orbit: orbit var(--orbit-duration, 40s) linear infinite;
+  --animate-orbit-reverse: orbit var(--orbit-duration, 40s) linear infinite reverse;
+  --animate-beam: beam 6s linear infinite;
+  --animate-shine: shine 3.5s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-scroll-dot: scroll-dot 2s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes beam {
+    to {
+      --beam-angle: 360deg;
+    }
+  }
+  @keyframes shine {
+    0% {
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    60%,
+    100% {
+      transform: translateX(220%) skewX(-20deg);
+    }
+  }
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes scroll-dot {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(14px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/* Animatable angle for the beam border */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Gradient helpers that read straight from the brand tokens */
+@utility bg-brand-gradient {
+  background-image: var(--brand-gradient);
+}
+@utility bg-brand-gradient-purple {
+  background-image: var(--brand-gradient-purple);
+}
+@utility bg-brand-gradient-subtle {
+  background-image: var(--brand-gradient-subtle);
+}
+@utility text-brand-gradient {
+  background-image: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+@utility shadow-brand {
+  box-shadow: var(--button-primary-hover-shadow);
+}
+
+/* Frosted glass surface */
+@utility glass {
+  background-color: var(--surface-glass);
+  border: 1px solid var(--surface-glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Soft light behind text or icons */
+@utility text-glow {
+  text-shadow:
+    0 0 24px var(--glow-purple),
+    0 0 60px var(--glow-soft);
+}
+@utility glow-purple {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--brand-violet) 40%, transparent),
+    0 10px 40px -8px var(--glow-purple),
+    0 0 80px -20px var(--glow-blue);
+}
+
+/* Rotating light beam around an element's border (add to a relative, rounded element) */
+@utility beam-border {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--beam-gradient);
+    animation: var(--animate-beam);
+    -webkit-mask:
+      linear-gradient(var(--brand-black) 0 0) content-box,
+      linear-gradient(var(--brand-black) 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Fades content out at the left/right edges (marquees) */
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+/* Film grain overlay for depth */
+@utility grain {
+  &::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/*
+ * Reveal failsafe. Animated content starts hidden and is revealed by JavaScript.
+ * If JavaScript never starts (blocked, very slow network, an error), show it anyway
+ * after 2.5s. CSS animations outrank the inline "hidden" styles set by Motion.
+ */
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+html:not([data-hydrated]) [data-reveal] {
+  animation: reveal-failsafe 0.6s ease-out 2.5s forwards;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--background-primary);
+    -webkit-text-size-adjust: 100%;
+    /* Safety net: off-screen animation start positions must never widen the page on phones. */
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--background-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--brand-purple) 55%, transparent);
+    color: var(--brand-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,0 +1,102 @@
+/* ==========================================================================
+   TOPAIMA BRAND TOKENS: single source of truth for every colour in the site.
+   --------------------------------------------------------------------------
+   Built on Vision. Driven by Innovation.
+
+   Rules (see BRAND_GUIDELINES.md):
+   - Every colour used anywhere in the product MUST come from this file.
+   - Do NOT change the six core brand colours without explicit approval.
+   - If you change a value here, mirror it in src/config/brand.ts.
+     `pnpm check:brand` fails the build if the two files drift apart.
+   - This file is framework-agnostic plain CSS so it can be copied into
+     future TOPAIMA products (dashboards, mobile web views, etc.) unchanged.
+   ========================================================================== */
+
+:root {
+  /* ---- Core brand colours (locked) ------------------------------------- */
+  --brand-black: #050507; /* Midnight Black: primary background   */
+  --brand-white: #ffffff; /* Pure White: primary text             */
+  --brand-purple: #8000ff; /* Electric Purple: primary accent      */
+  --brand-violet: #a020f0; /* Violet: secondary accent             */
+  --brand-blue: #00c8ff; /* Electric Blue: highlight, use sparingly */
+  --brand-charcoal: #17171d; /* Charcoal: secondary background      */
+
+  /* ---- Signature gradient ---------------------------------------------- */
+  /* = linear-gradient(100deg, #8000FF 0%, #A020F0 48%, #00C8FF 100%) */
+  --brand-gradient: linear-gradient(
+    100deg,
+    var(--brand-purple) 0%,
+    var(--brand-violet) 48%,
+    var(--brand-blue) 100%
+  );
+  /* Purple → violet only, for large areas where blue would be too loud */
+  --brand-gradient-purple: linear-gradient(100deg, var(--brand-purple) 0%, var(--brand-violet) 100%);
+  /* Very low-intensity wash for section backgrounds */
+  --brand-gradient-subtle: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--brand-purple) 10%, transparent) 0%,
+    transparent 100%
+  );
+
+  /* ---- Supporting neutrals (derived, not brand colours) ---------------- */
+  --neutral-950: #0b0b0f;
+  --neutral-900: #101014;
+  --neutral-850: #1c1c23;
+  --neutral-800: #292932;
+  --neutral-700: #3a3a45;
+  --neutral-500: #858591;
+  --neutral-300: #b8b8c2;
+
+  /* ---- Backgrounds ----------------------------------------------------- */
+  --background-primary: var(--brand-black);
+  --background-secondary: var(--brand-charcoal);
+  --background-elevated: var(--neutral-950);
+  --background-card: var(--neutral-900);
+  --background-card-hover: var(--neutral-850);
+
+  /* ---- Typography ------------------------------------------------------ */
+  --text-primary: var(--brand-white);
+  --text-secondary: var(--neutral-300);
+  --text-muted: var(--neutral-500);
+  --text-accent: var(--brand-violet);
+  --text-highlight: var(--brand-blue);
+
+  /* ---- Borders --------------------------------------------------------- */
+  --border-primary: var(--neutral-800);
+  --border-subtle: var(--neutral-850);
+  --border-strong: var(--neutral-700);
+  --border-accent: var(--brand-purple);
+
+  /* ---- Interactive elements ------------------------------------------- */
+  --button-primary: var(--brand-gradient);
+  --button-primary-text: var(--brand-white);
+  --button-primary-hover-shadow: 0 8px 30px -10px color-mix(in oklab, var(--brand-violet) 70%, transparent);
+  --button-secondary: transparent;
+  --button-secondary-text: var(--brand-white);
+  --button-secondary-border: var(--neutral-700);
+  --button-secondary-hover: color-mix(in oklab, var(--brand-white) 6%, transparent);
+  --link-hover: var(--brand-white);
+  --focus-ring: var(--brand-blue);
+
+  /* ---- Immersive effects (glow, glass, light) ------------------------ */
+  --glow-purple: color-mix(in oklab, var(--brand-purple) 55%, transparent);
+  --glow-violet: color-mix(in oklab, var(--brand-violet) 45%, transparent);
+  --glow-blue: color-mix(in oklab, var(--brand-blue) 40%, transparent);
+  --glow-soft: color-mix(in oklab, var(--brand-purple) 18%, transparent);
+  --surface-glass: color-mix(in oklab, var(--neutral-900) 62%, transparent);
+  --surface-glass-border: color-mix(in oklab, var(--brand-white) 10%, transparent);
+  --beam-gradient: conic-gradient(
+    from var(--beam-angle, 0deg),
+    transparent 0deg,
+    var(--brand-purple) 40deg,
+    var(--brand-blue) 80deg,
+    transparent 120deg,
+    transparent 360deg
+  );
+
+  /* ---- Semantic feedback colours (functional use only) ----------------- */
+  --semantic-success: #3ddc97;
+  --semantic-warning: #f5b942;
+  --semantic-error: #ff5c7a;
+  --semantic-info: var(--brand-blue);
+}
