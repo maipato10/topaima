@@ -1,3 +1,5 @@
 allowBuilds:
+  # Jest's file watcher ships prebuilt binaries; its install script is only a build-from-source fallback.
+  "@parcel/watcher": false
   sharp: false
   unrs-resolver: false
