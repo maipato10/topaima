@@ -14,6 +14,7 @@ import {
   contactSchema,
   toFieldErrors,
 } from "@/lib/contact/schema";
+import { EMAIL_DOMAIN_ERROR, type EmailDomainStatus } from "@/lib/contact/email-domain";
 import type { RateLimiter } from "@/lib/contact/rate-limit";
 import type { Db } from "@/lib/db/types";
 import { insertEnquiry, markEmailDelivered } from "./repository";
@@ -23,6 +24,8 @@ export type EnquiryDeps = {
   db: Db | null;
   rateLimit: RateLimiter;
   sendEmail: ((input: ContactInput) => Promise<void>) | null;
+  /** Checks the email's domain can receive mail; omitted → skipped. */
+  checkEmailDomain?: (email: string) => Promise<EmailDomainStatus>;
   now?: () => number;
   log?: Pick<Console, "error" | "warn">;
 };
@@ -84,6 +87,12 @@ export async function submitEnquiry(
   const parsed = contactSchema.safeParse(raw);
   if (!parsed.success) return { status: "invalid", fieldErrors: toFieldErrors(parsed.error) };
   const input = parsed.data;
+
+  // 4b. Reject addresses whose domain can't receive mail (typos, invented domains).
+  //     "unknown" (DNS trouble) is allowed so real enquiries are never lost.
+  if (deps.checkEmailDomain && (await deps.checkEmailDomain(input.email)) === "no_mail") {
+    return { status: "invalid", fieldErrors: { email: EMAIL_DOMAIN_ERROR } };
+  }
 
   // 5. Store.
   let id: string | null = null;

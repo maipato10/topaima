@@ -20,6 +20,11 @@ jest.mock("@/lib/contact/send", () => ({
   sendContactEmail: jest.fn(async () => {}),
 }));
 jest.mock("next/server", () => ({ connection: async () => {} }));
+// No live DNS in tests; the domain check has its own unit tests.
+jest.mock("@/lib/contact/email-domain", () => ({
+  ...jest.requireActual("@/lib/contact/email-domain"),
+  checkEmailDomain: jest.fn(async () => "ok"),
+}));
 const sendMock = jest.mocked(send);
 
 let db: PGlite;

@@ -158,6 +158,26 @@ describe("submitEnquiry", () => {
   });
 });
 
+describe("email domain check", () => {
+  it("rejects an email whose domain can't receive mail, before storing or sending", async () => {
+    const checkEmailDomain = jest.fn(async () => "no_mail" as const);
+    const { deps, sendEmail } = makeDeps({ checkEmailDomain });
+    const result = await submitEnquiry({ ...validEnquiry, email: "thandi@gmail.con" }, api, deps);
+    expect(checkEmailDomain).toHaveBeenCalledWith("thandi@gmail.con");
+    expect(result).toEqual({
+      status: "invalid",
+      fieldErrors: { email: expect.stringContaining("email domain") },
+    });
+    expect(repo.insertEnquiry).not.toHaveBeenCalled();
+    expect(sendEmail).not.toHaveBeenCalled();
+  });
+
+  it.each(["ok", "unknown"] as const)("accepts the enquiry when the check says %s", async (status) => {
+    const { deps } = makeDeps({ checkEmailDomain: async () => status });
+    expect((await submitEnquiry(validEnquiry, api, deps)).status).toBe("accepted");
+  });
+});
+
 describe("hashIp", () => {
   it("is a stable, salted SHA-256 hex digest that hides the IP", () => {
     const hash = hashIp("203.0.113.9");

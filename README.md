@@ -19,7 +19,7 @@ _Built on Vision. Driven by Innovation._
 
 ```bash
 pnpm install
-cp .env.example .env.local   # add your RESEND_API_KEY
+cp .env.example .env         # add your RESEND_API_KEY (never commit .env)
 pnpm dev                     # http://localhost:3000
 ```
 
@@ -128,7 +128,7 @@ compose.yaml                 Local PostgreSQL 19
 
 ```bash
 docker compose up -d          # local Postgres 19 on :5432 (or use any hosted Postgres)
-cp .env.example .env.local    # set DATABASE_URL
+cp .env.example .env          # set DATABASE_URL
 pnpm db:migrate               # applies pending db/migrations/*.sql; safe to re-run
 ```
 

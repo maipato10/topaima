@@ -1,12 +1,15 @@
 import type { LucideIcon } from "lucide-react";
-import { Bot, Braces, BrainCircuit, ScanText, Webhook } from "lucide-react";
+import { Bot, Braces, BrainCircuit, Infinity as InfinityIcon, ScanText, Webhook } from "lucide-react";
 import type { SimpleIcon } from "simple-icons";
 import {
   siClerk,
   siConvex,
   siExpo,
+  siGit,
+  siGithub,
   siJavascript,
   siNextdotjs,
+  siPostgresql,
   siReact,
   siTailwindcss,
   siTypescript,
@@ -90,6 +93,11 @@ export const technologyCategories: TechnologyCategory[] = [
     summary: "Reliable data, authentication and connections between systems.",
     items: [
       {
+        name: "PostgreSQL",
+        icon: { kind: "brand", icon: siPostgresql },
+        description: "Relational databases with well-designed schemas, migrations and efficient SQL queries.",
+      },
+      {
         name: "Convex",
         icon: { kind: "brand", icon: siConvex },
         description: "Reactive backend with a real-time database and server functions.",
@@ -103,6 +111,29 @@ export const technologyCategories: TechnologyCategory[] = [
         name: "Clerk",
         icon: { kind: "brand", icon: siClerk },
         description: "User authentication and account management.",
+      },
+    ],
+  },
+  {
+    slug: "devops",
+    title: "DevOps & Delivery",
+    summary: "Version control, code review and automated pipelines from commit to release.",
+    items: [
+      {
+        name: "Git",
+        icon: { kind: "brand", icon: siGit },
+        description: "Version control with clear branching and a reviewable history.",
+      },
+      {
+        name: "GitHub",
+        icon: { kind: "brand", icon: siGithub },
+        description: "Repositories, pull request reviews and GitHub Actions workflows.",
+      },
+      {
+        name: "Azure DevOps",
+        // Microsoft logos aren't available in Simple Icons; a neutral DevOps symbol is used instead.
+        icon: { kind: "lucide", icon: InfinityIcon },
+        description: "Boards, repos and CI/CD pipelines for planning, building and releasing.",
       },
     ],
   },
@@ -133,21 +164,6 @@ export const technologyCategories: TechnologyCategory[] = [
       },
     ],
   },
-];
-
-/** Compact list for the home page technology section. */
-export const featuredTechnologies: Technology[] = [
-  react,
-  technologyCategories[0].items[1], // Next.js
-  technologyCategories[1].items[0], // React Native
-  technologyCategories[1].items[1], // Expo
-  technologyCategories[0].items[2], // TypeScript
-  technologyCategories[0].items[3], // JavaScript
-  technologyCategories[0].items[4], // Tailwind CSS
-  technologyCategories[2].items[0], // Convex
-  technologyCategories[2].items[1], // REST APIs
-  technologyCategories[2].items[2], // Clerk
-  technologyCategories[3].items[0], // LLM Integration
 ];
 
 /** Every technology, in category order (marquee, orbit). */

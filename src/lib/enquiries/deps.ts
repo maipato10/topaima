@@ -1,4 +1,5 @@
 import "server-only";
+import { checkEmailDomain } from "@/lib/contact/email-domain";
 import { createDbRateLimiter, createMemoryRateLimiter, type RateLimiter } from "@/lib/contact/rate-limit";
 import { isEmailConfigured, sendContactEmail } from "@/lib/contact/send";
 import { getDb } from "@/lib/db/client";
@@ -14,5 +15,6 @@ export function getEnquiryDeps(): EnquiryDeps {
     db,
     rateLimit: db ? createDbRateLimiter(db) : globalForLimiter.__topaimaMemoryLimiter,
     sendEmail: isEmailConfigured() ? sendContactEmail : null,
+    checkEmailDomain: (email) => checkEmailDomain(email),
   };
 }

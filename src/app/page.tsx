@@ -37,12 +37,19 @@ const organizationJsonLd = {
 };
 
 const orbitInner = allTechnologies.filter((t) =>
-  ["React", "Next.js", "TypeScript", "Tailwind CSS", "Convex"].includes(t.name),
+  ["React", "Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Convex"].includes(t.name),
 );
 const orbitOuter = allTechnologies.filter((t) =>
-  ["React Native", "Expo", "JavaScript", "Clerk", "REST APIs", "LLM Integration", "AI Assistants"].includes(
-    t.name,
-  ),
+  [
+    "React Native",
+    "Expo",
+    "JavaScript",
+    "GitHub",
+    "Clerk",
+    "REST APIs",
+    "LLM Integration",
+    "AI Assistants",
+  ].includes(t.name),
 );
 
 export default function HomePage() {
@@ -175,7 +182,7 @@ export default function HomePage() {
                   A modern, <span className="text-brand-gradient">focused</span> stack.
                 </>
               }
-              description="We work with a deliberately chosen set of proven tools for web, mobile, backend and AI, so every project is built on foundations we know well."
+              description="We work with a deliberately chosen set of proven tools for web, mobile, backend, DevOps and AI, so every project is built on foundations we know well."
             />
             <ButtonLink href="/technology" variant="secondary" className="mt-10">
               How we use them

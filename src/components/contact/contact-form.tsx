@@ -44,13 +44,19 @@ export function ContactForm() {
   };
   useEffect(markStarted, []);
 
-  // On success, clear the form; after any result, move focus to the status message.
+  // On success, clear the form. After a result, focus the first field the server flagged
+  // (so it can be fixed straight away), otherwise the status message.
   useEffect(() => {
     if (state.status === "success") {
       formRef.current?.reset();
       markStarted();
     }
-    if (state.status !== "idle") statusRef.current?.focus();
+    if (state.status === "idle") return;
+    const firstInvalid = state.status === "error" ? Object.keys(state.fieldErrors ?? {})[0] : undefined;
+    const field = firstInvalid
+      ? formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)
+      : null;
+    (field ?? statusRef.current)?.focus();
   }, [state]);
 
   const serverErrors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
