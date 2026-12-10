@@ -10,8 +10,10 @@ const submittedAt = new Date("2026-12-09T14:59:00Z");
 describe("renderEnquiryEmail", () => {
   const { subject, text, html } = renderEnquiryEmail(input, { submittedAt });
 
-  it("builds a clear subject", () => {
-    expect(subject).toBe(`New enquiry: ${input.service} – ${input.name}`);
+  it("puts service, budget and timeline in the subject for inbox triage", () => {
+    expect(subject).toBe(
+      `New enquiry | ${input.service} | ${input.budget} | ${input.timeline} – ${input.name}`,
+    );
   });
 
   it("uses the TOPAIMA brand colours, with solid fallbacks for Outlook", () => {
@@ -43,6 +45,7 @@ describe("renderEnquiryEmail", () => {
       input.phone!,
       input.service,
       input.budget!,
+      input.timeline!,
       input.message,
     ]) {
       expect(html).toContain(escapeHtml(value));
@@ -60,9 +63,13 @@ describe("renderEnquiryEmail", () => {
   });
 
   it("leaves out optional rows that weren't filled in", () => {
-    const minimal = contactSchema.parse({ ...validEnquiry, company: "", phone: "", budget: "" });
+    const minimal = contactSchema.parse({
+      ...validEnquiry,
+      company: "",
+      phone: "",
+    });
     const out = renderEnquiryEmail(minimal, { submittedAt });
-    expect(out.text).not.toMatch(/^(Company|Phone|Budget):/m);
+    expect(out.text).not.toMatch(/^(Company|Phone):/m);
     expect(out.html).not.toContain(">Company<");
     expect(out.html).not.toContain("tel:");
   });

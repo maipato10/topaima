@@ -16,12 +16,13 @@ describe("SQL migrations", () => {
     expect(await listMigrationFiles(MIGRATIONS_DIR)).toEqual([
       "0001_create_enquiries.sql",
       "0002_create_rate_limit_hits.sql",
+      "0003_add_enquiry_timeline.sql",
     ]);
   });
 
   it("applies every migration once and records it", async () => {
     const first = await runMigrations(db, MIGRATIONS_DIR);
-    expect(first.applied).toHaveLength(2);
+    expect(first.applied).toHaveLength(3);
 
     const second = await runMigrations(db, MIGRATIONS_DIR);
     expect(second).toEqual({ applied: [], skipped: first.applied });
@@ -51,6 +52,7 @@ describe("SQL migrations", () => {
       "ip_hash",
       "created_at",
       "updated_at",
+      "timeline",
     ]);
     expect(columns.find((c) => c.column_name === "status")?.column_default).toContain("new");
 

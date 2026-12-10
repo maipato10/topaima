@@ -9,7 +9,7 @@ import { submitEnquiry } from "@/lib/enquiries/service";
 
 /**
  * POST /api/enquiries (public)
- * Body: { name, email, service, message, company?, phone?, budget? }
+ * Body: { name, email, service, budget, timeline, message, company?, phone? }
  * 201 → { data: { id, received: true } }
  */
 export async function POST(request: Request) {

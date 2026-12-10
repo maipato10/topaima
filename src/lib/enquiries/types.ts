@@ -13,6 +13,7 @@ export type Enquiry = {
   phone: string | null;
   service: string;
   budget: string | null;
+  timeline: string | null;
   message: string;
   status: EnquiryStatus;
   source: EnquirySource;
@@ -28,6 +29,7 @@ export type NewEnquiry = {
   phone?: string;
   service: string;
   budget?: string;
+  timeline?: string;
   message: string;
   source: EnquirySource;
   ipHash?: string | null;

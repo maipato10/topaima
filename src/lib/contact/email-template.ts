@@ -45,13 +45,15 @@ function detailRows(input: ContactInput): Row[] {
       ? { label: "Phone", value: input.phone, href: `tel:${input.phone.replace(/[^\d+]/g, "")}` }
       : null,
     { label: "Service", value: input.service },
-    input.budget ? { label: "Budget", value: input.budget } : null,
+    { label: "Budget", value: input.budget },
+    { label: "Timeline", value: input.timeline },
   ];
   return rows.filter((row): row is Row => row !== null);
 }
 
 export function renderEnquiryEmail(input: ContactInput, { submittedAt = new Date() } = {}) {
-  const subject = `New enquiry: ${input.service} – ${input.name}`;
+  // Service, budget and timeline up front so enquiries can be triaged from the inbox.
+  const subject = `New enquiry | ${input.service} | ${input.budget} | ${input.timeline} – ${input.name}`;
   const rows = detailRows(input);
   const when = formatDate(submittedAt);
   const domain = new URL(site.url).host;

@@ -177,6 +177,7 @@ export function ContactForm() {
           error={errors.service}
           errorId={`${id}-service-error`}
           required
+          className="sm:col-span-2"
         >
           <Select {...fieldProps("service")} required defaultValue="">
             <option value="" disabled>
@@ -194,12 +195,33 @@ export function ContactForm() {
           htmlFor={`${id}-budget`}
           error={errors.budget}
           errorId={`${id}-budget-error`}
+          required
         >
-          <Select {...fieldProps("budget")} defaultValue="">
-            <option value="">Prefer not to say</option>
+          <Select {...fieldProps("budget")} required defaultValue="">
+            <option value="" disabled>
+              Select a budget range
+            </option>
             {contactFormConfig.budgets.map((budget) => (
               <option key={budget} value={budget}>
                 {budget}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field
+          label="Timeline"
+          htmlFor={`${id}-timeline`}
+          error={errors.timeline}
+          errorId={`${id}-timeline-error`}
+          required
+        >
+          <Select {...fieldProps("timeline")} required defaultValue="">
+            <option value="" disabled>
+              Select a timeline
+            </option>
+            {contactFormConfig.timelines.map((timeline) => (
+              <option key={timeline} value={timeline}>
+                {timeline}
               </option>
             ))}
           </Select>
@@ -267,6 +289,7 @@ function Field({
   errorId,
   required,
   hint,
+  className,
   children,
 }: {
   label: string;
@@ -275,10 +298,11 @@ function Field({
   errorId: string;
   required?: boolean;
   hint?: string;
+  className?: string;
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className={cn("flex flex-col gap-2", className)}>
       <label htmlFor={htmlFor} className="text-sm font-medium text-fg">
         {label}
         {required ? (

@@ -27,10 +27,8 @@ export const contactSchema = z.object({
     "Please enter a valid phone number.",
   ),
   service: z.enum(contactFormConfig.services, "Please choose the service you're interested in."),
-  budget: z
-    .union([z.enum(contactFormConfig.budgets), z.literal("")])
-    .optional()
-    .transform((value) => (value ? value : undefined)),
+  budget: z.enum(contactFormConfig.budgets, 'Please choose a budget range (or "Not sure yet").'),
+  timeline: z.enum(contactFormConfig.timelines, 'Please choose a timeline (or "Just exploring").'),
   message: z
     .string("Please tell us a little more about your project (at least 20 characters).")
     .trim()
@@ -49,6 +47,7 @@ export const contactFields = [
   "phone",
   "service",
   "budget",
+  "timeline",
   "message",
 ] as const satisfies readonly ContactField[];
 

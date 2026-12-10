@@ -8,8 +8,8 @@ describe("contactSchema", () => {
   });
 
   it("turns empty optional fields into undefined", () => {
-    const result = contactSchema.parse({ ...validEnquiry, company: "", phone: "", budget: "" });
-    expect(result).toMatchObject({ company: undefined, phone: undefined, budget: undefined });
+    const result = contactSchema.parse({ ...validEnquiry, company: "", phone: "" });
+    expect(result).toMatchObject({ company: undefined, phone: undefined });
   });
 
   it.each([
@@ -17,7 +17,10 @@ describe("contactSchema", () => {
     ["email", "not-an-email", "Please enter a valid email address."],
     ["phone", "call me", "Please enter a valid phone number."],
     ["service", "Quantum Computing", "Please choose the service you're interested in."],
-    ["budget", "One million", undefined],
+    ["budget", "One million", 'Please choose a budget range (or "Not sure yet").'],
+    ["budget", "", 'Please choose a budget range (or "Not sure yet").'],
+    ["timeline", "Next decade", 'Please choose a timeline (or "Just exploring").'],
+    ["timeline", "", 'Please choose a timeline (or "Just exploring").'],
     ["message", "Too short", "Please tell us a little more about your project (at least 20 characters)."],
   ])("rejects an invalid %s", (field, value, message) => {
     const result = contactSchema.safeParse({ ...validEnquiry, [field]: value });
@@ -37,7 +40,7 @@ describe("contactSchema", () => {
   it("reports only the first error per field", () => {
     const result = contactSchema.safeParse({});
     const errors = toFieldErrors(result.error!);
-    expect(Object.keys(errors).sort()).toEqual(["email", "message", "name", "service"]);
+    expect(Object.keys(errors).sort()).toEqual(["budget", "email", "message", "name", "service", "timeline"]);
   });
 });
 
@@ -54,6 +57,7 @@ describe("readContactForm", () => {
       phone: "",
       service: "",
       budget: "",
+      timeline: "",
       message: "",
     });
   });
@@ -66,6 +70,8 @@ describe("missing required fields", () => {
       name: "Please enter your full name.",
       email: "Please enter a valid email address.",
       service: "Please choose the service you're interested in.",
+      budget: 'Please choose a budget range (or "Not sure yet").',
+      timeline: 'Please choose a timeline (or "Just exploring").',
       message: "Please tell us a little more about your project (at least 20 characters).",
     });
   });

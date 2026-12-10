@@ -67,9 +67,9 @@ describe("enquiries repository (SQL)", () => {
     it("stores missing optional fields as NULL", async () => {
       const enquiry = await insertEnquiry(
         db,
-        newEnquiry({ company: undefined, phone: undefined, budget: undefined }),
+        newEnquiry({ company: undefined, phone: undefined, budget: undefined, timeline: undefined }),
       );
-      expect(enquiry).toMatchObject({ company: null, phone: null, budget: null });
+      expect(enquiry).toMatchObject({ company: null, phone: null, budget: null, timeline: null });
     });
 
     it("treats input as data, never as SQL (parameterised queries)", async () => {
@@ -164,6 +164,7 @@ describe("enquiries repository (SQL)", () => {
         phone: null,
         service: "x",
         budget: null,
+        timeline: null,
         message: "m",
         status: "new",
         source: "api",

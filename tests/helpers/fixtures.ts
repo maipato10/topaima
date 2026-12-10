@@ -7,6 +7,7 @@ export const validEnquiry = {
   phone: "+27 82 123 4567",
   service: contactFormConfig.services[0],
   budget: contactFormConfig.budgets[1],
+  timeline: contactFormConfig.timelines[0],
   message: "We need a customer portal for our logistics team with real-time tracking.",
 };
 

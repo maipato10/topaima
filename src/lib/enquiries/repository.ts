@@ -14,6 +14,7 @@ type EnquiryRow = {
   phone: string | null;
   service: string;
   budget: string | null;
+  timeline: string | null;
   message: string;
   status: EnquiryStatus;
   source: Enquiry["source"];
@@ -22,7 +23,7 @@ type EnquiryRow = {
   updated_at: Date | string;
 };
 
-const COLUMNS = `id, name, company, email, phone, service, budget, message, status, source,
+const COLUMNS = `id, name, company, email, phone, service, budget, timeline, message, status, source,
   email_delivered, created_at, updated_at`;
 
 const iso = (value: Date | string) => (value instanceof Date ? value : new Date(value)).toISOString();
@@ -36,6 +37,7 @@ export function toEnquiry(row: EnquiryRow): Enquiry {
     phone: row.phone,
     service: row.service,
     budget: row.budget,
+    timeline: row.timeline,
     message: row.message,
     status: row.status,
     source: row.source,
@@ -47,8 +49,8 @@ export function toEnquiry(row: EnquiryRow): Enquiry {
 
 export async function insertEnquiry(db: Db, input: NewEnquiry): Promise<Enquiry> {
   const { rows } = await db.query<EnquiryRow>(
-    `INSERT INTO enquiries (name, company, email, phone, service, budget, message, source, ip_hash)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+    `INSERT INTO enquiries (name, company, email, phone, service, budget, timeline, message, source, ip_hash)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
      RETURNING ${COLUMNS}`,
     [
       input.name,
@@ -57,6 +59,7 @@ export async function insertEnquiry(db: Db, input: NewEnquiry): Promise<Enquiry>
       input.phone ?? null,
       input.service,
       input.budget ?? null,
+      input.timeline ?? null,
       input.message,
       input.source,
       input.ipHash ?? null,
