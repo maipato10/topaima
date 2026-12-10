@@ -25,8 +25,13 @@ export const site = {
 } as const;
 
 export const contact = {
-  /** Public email address, also used as the default contact form recipient. */
-  email: "agnes@topaima.co.za" as string | null,
+  /**
+   * Public email address shown on the site. Kept `null` on purpose: a plain-text
+   * address attracts spam scrapers, so visitors use the contact form instead.
+   */
+  email: null as string | null,
+  /** Where contact form enquiries are delivered (server-side only, never rendered). */
+  enquiryInbox: "agnes@topaima.co.za",
   /** Add when available, e.g. "+27 ...". `null` hides it everywhere. */
   phone: null as string | null,
   /** Add when available. `null` hides it everywhere. */

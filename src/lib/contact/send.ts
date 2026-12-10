@@ -11,7 +11,7 @@ import type { ContactInput } from "./schema";
  *
  * Environment variables (see .env.example):
  *   RESEND_API_KEY      required; without it nothing is sent
- *   CONTACT_TO_EMAIL    optional, defaults to contact.email in src/config/site.ts
+ *   CONTACT_TO_EMAIL    optional, defaults to contact.enquiryInbox in src/config/site.ts
  *   CONTACT_FROM_EMAIL  optional, defaults to "TOPAIMA Website <website@topaima.co.za>";
  *                       the domain must be verified in Resend
  */
@@ -19,15 +19,15 @@ export class ContactDeliveryNotConfiguredError extends Error {}
 
 /** True when Resend credentials and a recipient are available. */
 export function isEmailConfigured() {
-  return Boolean(process.env.RESEND_API_KEY && (process.env.CONTACT_TO_EMAIL || contact.email));
+  return Boolean(process.env.RESEND_API_KEY && (process.env.CONTACT_TO_EMAIL || contact.enquiryInbox));
 }
 
 export async function sendContactEmail(input: ContactInput) {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL || contact.email;
+  const to = process.env.CONTACT_TO_EMAIL || contact.enquiryInbox;
   if (!apiKey || !to) {
     throw new ContactDeliveryNotConfiguredError(
-      "Contact form delivery is not configured: set RESEND_API_KEY (and CONTACT_TO_EMAIL if contact.email is empty).",
+      "Contact form delivery is not configured: set RESEND_API_KEY (and CONTACT_TO_EMAIL if contact.enquiryInbox is empty).",
     );
   }
   const from = process.env.CONTACT_FROM_EMAIL || `${brand.name} Website <website@topaima.co.za>`;

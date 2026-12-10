@@ -4,7 +4,7 @@ import { useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "./smooth-scroll";
 
-const GLYPHS = "アイウエオカキクケコサシスセソタチツテトナニヌネノ01TOPAIMA<>/{}#$%&*+=";
+const GLYPHS = "0123456789ABCDEFTOPAIMA<>/{}[]#$%&*+=";
 
 /**
  * "Decodes" text Matrix-style: characters cycle through glyphs and resolve

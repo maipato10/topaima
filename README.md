@@ -190,7 +190,7 @@ curl https://topaima.co.za/api/enquiries?status=new -H "authorization: Bearer $A
 | `ADMIN_API_TOKEN`    | For admin   | `openssl rand -hex 32`                                                                         |
 | `IP_HASH_SALT`       | Recommended | Long random string for hashing IPs                                                             |
 | `RESEND_API_KEY`     | Recommended | From resend.com. Without it, enquiries are stored only                                         |
-| `CONTACT_TO_EMAIL`   | No          | Defaults to `contact.email` in `site.ts`                                                       |
+| `CONTACT_TO_EMAIL`   | No          | Defaults to `contact.enquiryInbox` in `site.ts`                                                |
 | `CONTACT_FROM_EMAIL` | No          | Verify `topaima.co.za` in Resend (SPF/DKIM DNS records)                                        |
 | `DATABASE_POOL_MAX`  | No          | Connections per server instance (default 10)                                                   |
 

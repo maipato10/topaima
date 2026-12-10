@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { brand, withAlpha } from "@/config/brand";
 import { cn } from "@/lib/cn";
 
-const GLYPHS =
-  "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789TOPAIMA{}<>/=+*";
+/** Binary, hex and code symbols: reads as "software", not as a written language. */
+const GLYPHS = "0101010101010123456789ABCDEFTOPAIMA{}[]<>/=+*;:$#&|";
 
 const PALETTE = [
   brand.colors.electricPurple.hex,
